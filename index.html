@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thruebab Greetings</title>
+<link rel="icon" href="favicon.svg" type="image/svg"xml>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #cce7ff, #e6f7ff);
+    position: relative;
+  }
+  h1 {
+    font-size: 3rem;
+    color: #004aad;
+    margin: 0.5em 0;
+    z-index: 2;
+    position: relative;
+  }
+  h2 {
+    font-size: 2rem;
+    color: #0073e6;
+    margin: 0.5em 0;
+    font-family: 'Noto Serif Tibetan', serif;
+    z-index: 2;
+    position: relative;
+  }
+  p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-top: 1em;
+    font-style: italic;
+    z-index: 2;
+    position: relative;
+  }
+  .share-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 2;
+    position: relative;
+  }
+  .share-buttons a {
+    text-decoration: none;
+    font-size: 1rem;
+    color: white;
+    background: #0073e6;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+  }
+  .share-buttons a:hover {
+    background: #005bb5;
+  }
+
+  /* Raindrops animation */
+  .rain-drop {
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: rgba(255,255,255,0.5);
+    animation: fall linear infinite;
+    top: -20px;
+  }
+  @keyframes fall {
+    0% { transform: translate(0,0) rotate(15deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translate(20px, 100vh) rotate(15deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<h1>HAPPY BLESSED RAINY DAY</h1>
+<h2>THRUEBAB NIM LU TASHI DELEK</h2>
+<p>~ Wishing you by: <strong>Pema Drakpa</strong></p>
+
+<div class="share-buttons">
+  <a href="https://api.whatsapp.com/send?text=HAPPY%20BLESSED%20RAINY%20DAY%20-%20THRUEBAB%20NIM%20LU%20TASHI%20DELEK%20~%20From%20Pema%20Drakpa" target="_blank">Share on WhatsApp</a>
+  <a href="https://t.me/share/url?url=https://pema-cr7.github.io/thruebab_wish/&text=HAPPY%20BLESSED%20RAINY%20DAY%20-%20THRUEBAB%20NIM%20LU%20TASHI%20DELEK%20~%20From%20Pema%20Drakpa" target="_blank">Share on Telegram</a>
+  <a href="mailto:?subject=Thruebab%20Greetings&body=HAPPY%20BLESSED%20RAINY%20DAY%20-%20THRUEBAB%20NIM%20LU%20TASHI%20DELEK%20~%20From%20Pema%20Drakpa" target="_blank">Share via Email</a>
+</div>
+
+<script>
+  const raindrops = [];
+  const numDrops = 100;
+  const wind = { x: 0 };
+
+  for(let i=0; i<numDrops; i++){
+    const drop = document.createElement('div');
+    drop.className = 'rain-drop';
+    drop.style.left = Math.random() * window.innerWidth + 'px';
+    drop.style.height = (8 + Math.random()*12) + 'px';
+    drop.style.animationDuration = (0.7 + Math.random()*1.5) + 's';
+    drop.style.animationDelay = Math.random() * 5 + 's';
+    drop.style.transform = `rotate(${5 + Math.random()*20}deg)`;
+    drop.style.background = `rgba(255,255,255,${0.3 + Math.random()*0.5})`;
+    document.body.appendChild(drop);
+    raindrops.push(drop);
+  }
+
+  // Interactive wind effect
+  document.addEventListener('mousemove', e => {
+    const centerX = window.innerWidth / 2;
+    wind.x = (e.clientX - centerX) / 50; // small horizontal shift
+  });
+
+  function animate() {
+    raindrops.forEach(drop => {
+      const top = parseFloat(drop.style.top || 0) + 4;
+      const left = parseFloat(drop.style.left) + wind.x;
+      drop.style.top = (top > window.innerHeight ? -20 : top) + 'px';
+      drop.style.left = (left > window.innerWidth ? 0 : (left < 0 ? window.innerWidth : left)) + 'px';
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+</body>
+</html>
